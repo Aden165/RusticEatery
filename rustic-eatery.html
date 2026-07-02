@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rustic Eatery — Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0e0c0c;
+    --char:#1a1616;
+    --char-2:#231e1e;
+    --red:#b91c2b;
+    --red-deep:#7d1220;
+    --cream:#f7f2ea;
+    --cream-dim:#cfc6b8;
+    --gold:#c9a24b;
+    --line: rgba(247,242,234,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--red);color:var(--cream);}
+
+  /* subtle noise / wood texture backdrop */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(14,12,12,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:padding .3s ease;
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .seal{
+    width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #d4293a, var(--red-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 2px rgba(247,242,234,0.25), inset 0 0 8px rgba(0,0,0,0.4);
+    flex-shrink:0;
+  }
+  .seal svg{width:20px;height:20px;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:0.3px;}
+  .brand-name em{font-style:italic;font-weight:500;color:var(--gold);}
+  .nav-links{display:flex;gap:34px;font-size:14px;letter-spacing:0.3px;}
+  .nav-links a{position:relative;padding:4px 0;color:var(--cream-dim);transition:color .25s;}
+  .nav-links a:hover{color:var(--cream);}
+  .nav-links a::after{
+    content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--red);color:var(--cream);
+    padding:10px 20px;border-radius:2px;font-size:13px;font-weight:600;
+    letter-spacing:0.4px;border:1px solid var(--red);
+    transition:background .25s, color .25s;
+  }
+  .nav-cta:hover{background:transparent;color:var(--red);}
+  .burger{display:none;background:none;border:none;color:var(--cream);font-size:22px;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:flex-end;
+    padding-bottom:90px;
+    background:
+      linear-gradient(180deg, rgba(14,12,12,0.35) 0%, rgba(14,12,12,0.55) 55%, var(--black) 96%),
+      radial-gradient(ellipse at 75% 20%, rgba(185,28,43,0.35), transparent 55%),
+      linear-gradient(120deg, #171313 0%, #0e0c0c 60%);
+  }
+  .hero-grain{
+    position:absolute;inset:0;
+    background-image: repeating-radial-gradient(circle at 20% 30%, rgba(185,28,43,0.08) 0, transparent 40%),
+      repeating-radial-gradient(circle at 85% 70%, rgba(201,162,75,0.06) 0, transparent 45%);
+  }
+  .hero-inner{position:relative;z-index:2;width:100%;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--gold);margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(48px, 9vw, 118px);
+    line-height:0.94;
+    font-weight:600;
+    letter-spacing:-1px;
+    max-width:900px;
+  }
+  .hero h1 .accent{
+    font-style:italic;font-weight:500;color:var(--red);
+    display:block;
+  }
+  .hero-sub{
+    max-width:520px;margin-top:28px;
+    font-size:17px;line-height:1.65;color:var(--cream-dim);
+  }
+  .hero-cta-row{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 30px;font-size:14px;font-weight:600;letter-spacing:0.4px;
+    border-radius:2px;cursor:pointer;transition:all .25s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--red);color:var(--cream);border-color:var(--red);}
+  .btn-primary:hover{background:transparent;color:var(--cream);border-color:var(--red);}
+  .btn-ghost{border-color:rgba(247,242,234,0.35);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--cream);background:rgba(247,242,234,0.06);}
+  .hero-meta{
+    position:absolute;right:28px;bottom:40px;z-index:2;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  }
+  .hero-meta .stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+  .hero-meta .count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cream-dim);}
+
+  @media(max-width:780px){
+    .hero-meta{display:none;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:120px 0;position:relative;z-index:1;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:64px;gap:24px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+  }
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--red);margin-bottom:14px;display:block;
+  }
+  .section-head h2{font-size:clamp(32px,4vw,52px);font-weight:600;max-width:600px;line-height:1.05;}
+  .section-head p{max-width:340px;color:var(--cream-dim);font-size:14.5px;line-height:1.6;}
+
+  /* ---------- SERVICES STRIP ---------- */
+  .services{
+    background:var(--char);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:0;
+  }
+  .services-row{
+    display:flex;flex-wrap:wrap;
+  }
+  .service-item{
+    flex:1 1 20%;min-width:150px;
+    padding:38px 24px;
+    border-right:1px solid var(--line);
+    text-align:center;
+    transition:background .25s;
+  }
+  .service-item:last-child{border-right:none;}
+  .service-item:hover{background:rgba(185,28,43,0.08);}
+  .service-item .ic{font-size:26px;margin-bottom:14px;color:var(--red);}
+  .service-item .lbl{font-size:13px;font-weight:600;letter-spacing:0.3px;}
+
+  /* ---------- LOCATIONS — TICKET STUBS ---------- */
+  .locations-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:26px;
+  }
+  @media(max-width:820px){.locations-grid{grid-template-columns:1fr;}}
+
+  .ticket{
+    position:relative;
+    background:var(--char);
+    border:1px solid var(--line);
+    display:flex;
+    overflow:hidden;
+    transition:border-color .3s, transform .3s;
+  }
+  .ticket:hover{border-color:var(--red);transform:translateY(-3px);}
+  .ticket-main{flex:1;padding:30px 26px;}
+  .ticket-stub{
+    width:96px;flex-shrink:0;
+    background:var(--red-deep);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    position:relative;
+    border-left:1px dashed rgba(247,242,234,0.35);
+  }
+  .ticket-stub::before, .ticket-stub::after{
+    content:"";position:absolute;left:-8px;width:16px;height:16px;
+    border-radius:50%;background:var(--black);
+  }
+  .ticket-stub::before{top:-8px;}
+  .ticket-stub::after{bottom:-8px;}
+  .stub-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(247,242,234,0.7);letter-spacing:1px;transform:rotate(180deg);writing-mode:vertical-rl;}
+
+  .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .ticket-main h3{font-size:23px;font-weight:600;}
+  .ticket-rating{text-align:right;flex-shrink:0;}
+  .ticket-rating .stars{color:var(--gold);font-size:13px;letter-spacing:1px;}
+  .ticket-rating .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cream-dim);margin-top:3px;}
+
+  .ticket-addr{font-size:14px;color:var(--cream-dim);line-height:1.55;margin:14px 0 18px;}
+  .ticket-row{
+    display:flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cream-dim);
+    margin-bottom:8px;
+  }
+  .ticket-row b{color:var(--cream);font-weight:500;}
+  .ticket-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .tag-pill{
+    font-size:11px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;
+    color:var(--cream-dim);letter-spacing:0.3px;
+  }
+  .ticket-cta{
+    margin-top:20px;display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;letter-spacing:0.4px;color:var(--red);
+    border-bottom:1px solid var(--red);padding-bottom:2px;
+  }
+
+  /* ---------- FEATURED DISH ---------- */
+  .feature{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;
+  }
+  @media(max-width:820px){.feature{grid-template-columns:1fr;}}
+  .feature-visual{
+    aspect-ratio:4/5;
+    border-radius:2px;
+    position:relative;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(201,162,75,0.35), transparent 45%),
+      radial-gradient(circle at 70% 75%, rgba(185,28,43,0.3), transparent 50%),
+      linear-gradient(160deg, #221c1c, #100d0d);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .feature-visual .plate{
+    width:70%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #e8c46a 0%, #d99a2e 30%, #7d5417 65%, #402a0c 100%);
+    box-shadow:0 30px 60px rgba(0,0,0,0.6), inset 0 0 40px rgba(0,0,0,0.35);
+    position:relative;
+  }
+  .feature-visual .egg{
+    position:absolute;top:28%;left:32%;width:34%;height:34%;
+    border-radius:50%;background:radial-gradient(circle at 40% 35%, #fff8ec, #f4e3ba 60%, #e8cd8f);
+  }
+  .feature-visual .yolk{
+    position:absolute;top:44%;left:46%;width:14%;height:14%;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffce54, #f5a729);
+    box-shadow:0 0 18px rgba(245,167,41,0.7);
+  }
+  .feature-tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--red);margin-bottom:18px;display:block;
+  }
+  .feature h3{font-size:clamp(30px,4vw,44px);line-height:1.08;margin-bottom:20px;}
+  .feature p{color:var(--cream-dim);font-size:15.5px;line-height:1.75;max-width:460px;margin-bottom:26px;}
+  .feature-meta{display:flex;gap:32px;margin-top:8px;}
+  .feature-meta div{border-left:2px solid var(--red);padding-left:14px;}
+  .feature-meta .num{font-family:'Fraunces',serif;font-size:24px;font-weight:600;}
+  .feature-meta .lbl{font-size:11.5px;color:var(--cream-dim);letter-spacing:0.3px;text-transform:uppercase;margin-top:2px;}
+
+  .dish-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px;}
+  @media(max-width:820px){.dish-row{grid-template-columns:1fr;}}
+  .dish-card{border:1px solid var(--line);padding:26px;transition:border-color .3s;}
+  .dish-card:hover{border-color:var(--red);}
+  .dish-swatch{width:100%;height:130px;border-radius:2px;margin-bottom:18px;}
+  .dish-swatch.a{background:linear-gradient(140deg,#3b2417,#1a1010);}
+  .dish-swatch.b{background:linear-gradient(140deg,#4a1418,#1a0d0e);}
+  .dish-swatch.c{background:linear-gradient(140deg,#2b2c14,#14150a);}
+  .dish-card h4{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin-bottom:8px;}
+  .dish-card p{font-size:13.5px;color:var(--cream-dim);line-height:1.6;}
+
+  /* ---------- ABOUT / STAMP ---------- */
+  .about{
+    background:var(--char);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;}}
+  .about h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin-bottom:24px;}
+  .about p{color:var(--cream-dim);font-size:15.5px;line-height:1.8;margin-bottom:18px;max-width:480px;}
+  .stat-row{display:flex;gap:44px;margin-top:36px;}
+  .stat .n{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:var(--gold);}
+  .stat .l{font-size:12px;color:var(--cream-dim);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;}
+
+  .stamp-wrap{display:flex;align-items:center;justify-content:center;}
+  .big-seal{
+    width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #d4293a, var(--red-deep) 70%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 6px rgba(247,242,234,0.08), 0 40px 80px rgba(185,28,43,0.25);
+    position:relative;
+  }
+  .big-seal::before{
+    content:"";position:absolute;inset:14px;border:1px dashed rgba(247,242,234,0.4);border-radius:50%;
+  }
+  .big-seal .txt{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:34px;color:var(--cream);
+    text-align:center;line-height:1.1;
+  }
+  .big-seal .sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:rgba(247,242,234,0.65);margin-top:8px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:100px 0 40px;}
+  .footer-top{
+    display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:50px;
+    padding-bottom:70px;border-bottom:1px solid var(--line);
+  }
+  @media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.footer-top{grid-template-columns:1fr;}}
+  .footer-brand .brand{margin-bottom:18px;}
+  .footer-brand p{color:var(--cream-dim);font-size:14px;line-height:1.7;max-width:280px;margin-bottom:22px;}
+  .footer-contact-line{
+    display:flex;align-items:center;gap:10px;font-size:14.5px;margin-bottom:12px;color:var(--cream-dim);
+  }
+  .footer-contact-line b{color:var(--cream);font-weight:500;}
+  .footer-col h5{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--red);margin-bottom:22px;
+  }
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:12px;font-size:13.5px;color:var(--cream-dim);line-height:1.5;}
+  .footer-col a:hover{color:var(--cream);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:32px;font-size:12.5px;color:var(--cream-dim);flex-wrap:wrap;gap:14px;
+  }
+  .footer-social{display:flex;gap:16px;}
+  .footer-social a{
+    width:36px;height:36px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+    transition:border-color .25s, color .25s;
+  }
+  .footer-social a:hover{border-color:var(--red);color:var(--red);}
+
+  /* utility */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+  }
+  @media(prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <div class="seal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 8L20 8L15 12L17 18L12 14L7 18L9 12L4 8L10 8Z" fill="#f7f2ea"/></svg>
+      </div>
+      <div class="brand-name">Rustic <em>Eatery</em></div>
+    </div>
+    <div class="nav-links">
+      <a href="#locations">Locations</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://www.foodpanda.com.bd" target="_blank" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Dhaka · Est. Comfort Dining</span>
+    <h1>Bold Flavors,<span class="accent">Great Company.</span></h1>
+    <p class="hero-sub">Four rustic dining rooms across Dhaka — Dhanmondi, Banani, Shantinagar &amp; Uttara — serving hearty plates built for slow evenings and good conversation.</p>
+    <div class="hero-cta-row">
+      <a href="https://www.foodpanda.com.bd" target="_blank" class="btn btn-primary">Order for Delivery</a>
+      <a href="#locations" class="btn btn-ghost">Find a Location</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="stars">★★★★☆</div>
+    <div class="count">4.2 AVG · 4,698 REVIEWS · 4 BRANCHES</div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="services-row">
+      <div class="service-item"><div class="ic">🍽</div><div class="lbl">Dine-in</div></div>
+      <div class="service-item"><div class="ic">🥡</div><div class="lbl">Takeaway</div></div>
+      <div class="service-item"><div class="ic">🛵</div><div class="lbl">Delivery</div></div>
+      <div class="service-item"><div class="ic">🚗</div><div class="lbl">Kerbside Pickup</div></div>
+      <div class="service-item"><div class="ic">🤝</div><div class="lbl">No-Contact Delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="locations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="tag">Where to Find Us</span>
+        <h2>Four rooms, one table.</h2>
+      </div>
+      <p>Every branch keeps the same rustic core — wood, warmth, and a red wax seal on the door — with its own neighborhood character.</p>
+    </div>
+
+    <div class="locations-grid">
+
+      <div class="ticket reveal">
+        <div class="ticket-main">
+          <div class="ticket-top">
+            <h3>Dhanmondi</h3>
+            <div class="ticket-rating">
+              <div class="stars">★★★★☆</div>
+              <div class="num">4.1 · 1,647 reviews</div>
+            </div>
+          </div>
+          <div class="ticket-addr">House No. 36, Road No. 9A, Dhaka 1209</div>
+          <div class="ticket-row">🕐 <b>Closes 11 PM</b></div>
+          <div class="ticket-row">৳ <b>400–800</b> per person · reported by 424 people</div>
+          <div class="ticket-row">☎ <b>01825-081554</b></div>
+          <div class="ticket-tags">
+            <span class="tag-pill">Dine-in</span>
+            <span class="tag-pill">Takeaway</span>
+            <span class="tag-pill">Delivery</span>
+          </div>
+          <a href="tel:01825081554" class="ticket-cta">Get Directions →</a>
+        </div>
+        <div class="ticket-stub"><span class="stub-num">DHANMONDI · 01</span></div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-main">
+          <div class="ticket-top">
+            <h3>Banani</h3>
+            <div class="ticket-rating">
+              <div class="stars">★★★★☆</div>
+              <div class="num">4.2 · 1,620 reviews</div>
+            </div>
+          </div>
+          <div class="ticket-addr">House 2, Road 8, Block D, Banani, Dhaka</div>
+          <div class="ticket-row">🕐 <b>Closes 11:30 PM</b></div>
+          <div class="ticket-row">৳ <b>400–1,200</b> per person · reported by 482 people</div>
+          <div class="ticket-row">☎ <b>01825-081554</b></div>
+          <div class="ticket-tags">
+            <span class="tag-pill">Dine-in</span>
+            <span class="tag-pill">Takeaway</span>
+            <span class="tag-pill">No-contact delivery</span>
+          </div>
+          <a href="tel:01825081554" class="ticket-cta">Get Directions →</a>
+        </div>
+        <div class="ticket-stub"><span class="stub-num">BANANI · 02</span></div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-main">
+          <div class="ticket-top">
+            <h3>Shantinagar</h3>
+            <div class="ticket-rating">
+              <div class="stars">★★★★★</div>
+              <div class="num">4.3 · 299 reviews</div>
+            </div>
+          </div>
+          <div class="ticket-addr">Sheltech Astra, House 158, Shantinagar Rd, Dhaka 1217</div>
+          <div class="ticket-row">📍 <b>Flat 2F, 1st Floor</b></div>
+          <div class="ticket-row">৳ <b>400–1,200</b> per person · reported by 193 people</div>
+          <div class="ticket-row">☎ <b>01825-081554</b></div>
+          <div class="ticket-tags">
+            <span class="tag-pill">Dine-in</span>
+            <span class="tag-pill">Takeaway</span>
+            <span class="tag-pill">Delivery</span>
+          </div>
+          <a href="tel:01825081554" class="ticket-cta">Get Directions →</a>
+        </div>
+        <div class="ticket-stub"><span class="stub-num">SHANTINAGAR · 03</span></div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-main">
+          <div class="ticket-top">
+            <h3>Uttara</h3>
+            <div class="ticket-rating">
+              <div class="stars">★★★★☆</div>
+              <div class="num">4.1 · 1,132 reviews</div>
+            </div>
+          </div>
+          <div class="ticket-addr">2nd Floor, Saleh Tower, House 1, Road 13, Sector 13, Uttara, Dhaka 1230</div>
+          <div class="ticket-row">🕐 <b>Closes 12 AM</b></div>
+          <div class="ticket-row">৳ <b>400–1,200</b> per person · reported by 292 people</div>
+          <div class="ticket-row">☎ <b>01825-081554</b></div>
+          <div class="ticket-tags">
+            <span class="tag-pill">Dine-in</span>
+            <span class="tag-pill">Kerbside pickup</span>
+            <span class="tag-pill">No-contact delivery</span>
+          </div>
+          <a href="tel:01825081554" class="ticket-cta">Get Directions →</a>
+        </div>
+        <div class="ticket-stub"><span class="stub-num">UTTARA · 04</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="feature-visual">
+        <div class="plate">
+          <div class="egg"></div>
+          <div class="yolk"></div>
+        </div>
+      </div>
+      <div>
+        <span class="feature-tag">Currently Featured</span>
+        <h3>Lemon Cream Chicken Platter</h3>
+        <p>A feast crafted for those who love bold flavors and great company — bright citrus cream, tender chicken, and a fried egg finish, served the rustic way: family-style, straight from the pan.</p>
+        <div class="feature-meta">
+          <div>
+            <div class="num">4</div>
+            <div class="lbl">Branches serving it</div>
+          </div>
+          <div>
+            <div class="num">৳400+</div>
+            <div class="lbl">Starting price</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-row">
+      <div class="dish-card reveal">
+        <div class="dish-swatch a"></div>
+        <h4>Smoked Rustic Pasta Bowl</h4>
+        <p>Slow-simmered sauce, charred vegetables, and a generous crack of pepper.</p>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-swatch b"></div>
+        <h4>Charcoal Grilled Platter</h4>
+        <p>House-marinated proteins off the grill, plated with warm sides for the table.</p>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-swatch c"></div>
+        <h4>Herbed Egg Rice Bowl</h4>
+        <p>Fragrant rice, soft herbs, and a sunny egg — a Rustic Eatery signature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap section">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="tag" style="color:var(--red);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;display:block;margin-bottom:16px;">Our Story</span>
+        <h2>Rustic by name, rustic by nature.</h2>
+        <p>Rustic Eatery began as a single dining room built around wood, warm light, and a wax-seal promise: bold food, no pretense. Four branches later, that promise hasn't changed — dine-in, takeaway, or delivered straight to your door.</p>
+        <p>Every location keeps the same kitchen standards and the same red-and-black warmth, so wherever you land in Dhaka, it feels like your table.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="n">56K+</div><div class="l">Facebook Followers</div></div>
+          <div class="stat"><div class="n">4,698</div><div class="l">Google Reviews</div></div>
+          <div class="stat"><div class="n">4</div><div class="l">Dhaka Locations</div></div>
+        </div>
+      </div>
+      <div class="stamp-wrap reveal">
+        <div class="big-seal">
+          <div>
+            <div class="txt">Rustic<br>Eatery</div>
+            <div class="sub">SINCE DAY ONE · DHAKA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="seal">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14 8L20 8L15 12L17 18L12 14L7 18L9 12L4 8L10 8Z" fill="#f7f2ea"/></svg>
+          </div>
+          <div class="brand-name">Rustic <em>Eatery</em></div>
+        </div>
+        <p>Bold, comfort-forward dining across four Dhaka neighborhoods. Dine-in, takeaway, and delivery — every day.</p>
+        <div class="footer-contact-line">☎ <b>01825-081554</b> / +880 18 2508 1554</div>
+        <div class="footer-contact-line">✉ <b>rusticeaterybd@gmail.com</b></div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Locations</h5>
+        <ul>
+          <li>Dhanmondi — House 36, Road 9/A</li>
+          <li>Banani — House 2 (1st Fl), Road 8, Block D</li>
+          <li>Uttara — House 1 (2nd Fl), Road 13, Sector 13</li>
+          <li>Shantinagar — Sheltech Astra, House 158</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#locations">All Locations</a></li>
+          <li><a href="#menu">Featured Menu</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="https://www.foodpanda.com.bd" target="_blank">Order Delivery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">Facebook — Rustic Eatery</a></li>
+          <li><a href="#">Messenger</a></li>
+          <li><a href="tel:01825081554">Call Now</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Rustic Eatery. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Messenger">m</a>
+        <a href="tel:01825081554" aria-label="Call">☎</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
